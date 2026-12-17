@@ -6,7 +6,7 @@
   <a href="https://github.com/Tony1882880"><strong>Tianyu Zhu</strong></a><sup>*</sup> &nbsp;&middot;&nbsp;
   <strong>Yingping Liang</strong><sup>*</sup> &nbsp;&middot;&nbsp;
   <strong>Hesong Li</strong> &nbsp;&middot;&nbsp;
-  <strong>Ying Fu</strong><sup>&dagger;</sup>
+  <a href="https://github.com/ying-fu/"><strong>Ying Fu</strong></a><sup>&dagger;</sup>
 </p>
 
 <p>
