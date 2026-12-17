@@ -2,10 +2,13 @@
 Unified training and evaluation engine for GeoLaV (Stage I & Stage II).
 """
 import math
+import os
 import sys
 from typing import Iterable
 
 import torch
+from pycocotools.coco import COCO
+from pycocotools.cocoeval import COCOeval
 from torch.nn import functional as F
 
 import util.misc as utils
@@ -110,8 +113,9 @@ def evaluate(
     metric_logger = utils.MetricLogger(delimiter="  ")
     header = 'Test:'
     predictions = []
+    dataset_name = None
 
-    for samples, targets in metric_logger.log_every(data_loader, 10, header):
+    for samples, targets in metric_logger.log_every(data_loader, 20, header):
         dataset_name = targets[0]["dataset_name"]
         samples = samples.to(device)
         captions = [t["caption"] for t in targets]
@@ -120,24 +124,45 @@ def evaluate(
         outputs = model(samples, captions, targets)
         orig_target_sizes = torch.stack([t["orig_size"] for t in targets], dim=0)
         target_sizes = torch.stack([t["size"] for t in targets], dim=0)
-        results = postprocessors['segm'](outputs, orig_target_sizes, target_sizes)
+        results = postprocessors['segm']([], outputs, orig_target_sizes, target_sizes)
 
         for p, target in zip(results, targets):
-            predictions.append({
-                'image_id': target['image_id'].item(),
-                'category_id': 1,
-                'segmentation': p['rle'],
-                'score': 1.0,
-            })
+            for m in p['rle_masks']:
+                predictions.append({
+                    'image_id': target['image_id'].item(),
+                    'category_id': 1,
+                    'segmentation': m,
+                    'score': 1.0,
+                })
 
-    if dataset_name == 'refcoco':
-        coco_gt_path = f'{args.coco_path}/refcoco/instances_refcoco_val.json'
-    elif dataset_name == 'refcoco+':
-        coco_gt_path = f'{args.coco_path}/refcoco+/instances_refcoco+_val.json'
-    else:
-        coco_gt_path = f'{args.coco_path}/refcocog/instances_refcocog_val.json'
-
-    stats = calculate_precision_at_k_and_iou_metrics(coco_gt_path, predictions)
     metric_logger.synchronize_between_processes()
     print("Averaged stats:", metric_logger)
-    return stats
+
+    gathered_pred_lists = utils.all_gather(predictions)
+    predictions = [p for p_list in gathered_pred_lists for p in p_list]
+
+    eval_metrics = {}
+    if utils.is_main_process():
+        if dataset_name == 'refcoco':
+            coco_gt = COCO(os.path.join(args.coco_path, 'refcoco/instances_refcoco_val.json'))
+        elif dataset_name == 'refcoco+':
+            coco_gt = COCO(os.path.join(args.coco_path, 'refcoco+/instances_refcoco+_val.json'))
+        elif dataset_name == 'refcocog':
+            coco_gt = COCO(os.path.join(args.coco_path, 'refcocog/instances_refcocog_val.json'))
+        else:
+            raise NotImplementedError(f"Unsupported evaluation dataset: {dataset_name}")
+
+        coco_pred = coco_gt.loadRes(predictions)
+        coco_eval = COCOeval(coco_gt, coco_pred, iouType='segm')
+        coco_eval.params.useCats = 0
+        coco_eval.evaluate()
+        coco_eval.accumulate()
+        coco_eval.summarize()
+        ap_labels = ['mAP 0.5:0.95', 'AP 0.5', 'AP 0.75', 'AP 0.5:0.95 S', 'AP 0.5:0.95 M', 'AP 0.5:0.95 L']
+        eval_metrics = {label: float(val) for label, val in zip(ap_labels, coco_eval.stats[:6])}
+        precision_at_k, overall_iou, mean_iou = calculate_precision_at_k_and_iou_metrics(coco_gt, coco_pred)
+        eval_metrics.update({f'segm P@{k}': float(m) for k, m in zip([0.5, 0.6, 0.7, 0.8, 0.9], precision_at_k)})
+        eval_metrics.update({'segm overall_iou': float(overall_iou), 'segm mean_iou': float(mean_iou)})
+        print(eval_metrics)
+
+    return eval_metrics

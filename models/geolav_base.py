@@ -5,10 +5,10 @@ zero additional parameters or computational overhead (202M total parameters with
 """
 import os
 import py3_wget
-import spacy
 import torch
 from torch import nn
-from hydra import compose, initialize
+from hydra import compose, initialize_config_dir
+from hydra.core.global_hydra import GlobalHydra
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 from transformers import RobertaTokenizerFast
@@ -50,6 +50,7 @@ class GeoLaVBase(nn.Module):
         self.sam = sam
         self.conditional_memory_encoder = conditional_memory_encoder
         if args.motion_prompt:
+            import spacy
             self.nlp_dict = spacy.load('en_core_web_sm')
         self.motion_prompt = args.motion_prompt
 
@@ -407,8 +408,9 @@ class GeoLaVBase(nn.Module):
             memory = torch.cat(to_cat_memory, dim=0)
             memory_pos_embed = torch.cat(to_cat_memory_pos_embed, dim=0)
         else:
-            memory = self.sam.no_mem_embed.expand(1, B, C)
-            memory_pos_embed = self.sam.no_mem_pos_enc.expand(1, B, C)
+            # Initial frame has no previous memory; directly add no-mem embedding
+            pix_feat_with_mem = current_vision_feats[-1] + self.sam.no_mem_embed
+            return pix_feat_with_mem.permute(1, 2, 0).view(B, C, H, W)
 
         pix_feat_with_mem = self.sam.memory_attention(
             curr=current_vision_feats,
@@ -433,7 +435,10 @@ def build_base_components(args):
         print(f"Downloading SAM2-{args.sam2_version} weights...")
         py3_wget.download_file(SAM2_WEIGHTS_URL[args.sam2_version], sam2_weights)
 
-    with initialize(version_base=None, config_path="sam2", job_name="geolav"):
+    sam2_cfg_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sam2")
+    if GlobalHydra.instance().is_initialized():
+        GlobalHydra.instance().clear()
+    with initialize_config_dir(version_base=None, config_dir=sam2_cfg_dir, job_name="geolav"):
         cfg = compose(
             config_name=sam2_config,
             overrides=[

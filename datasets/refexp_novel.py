@@ -122,7 +122,7 @@ class ModulatedDetectionNovel(torchvision.datasets.CocoDetection):
                 rand.seed(seed)
                 np.random.seed(seed)
                 torch.manual_seed(seed)
-                novel_img, _ = self._transforms(novel_img, target)
+                novel_img, _ = self._transforms(novel_img, None)
             assert novel_img.shape == img.shape, (
                 f"Shape mismatch between original {img.shape} and novel view {novel_img.shape} for {novel_filename}"
             )
