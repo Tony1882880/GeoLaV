@@ -12,9 +12,10 @@ dist/
 venv/
 env/
 
-# Datasets, checkpoints, and experiment outputs
+# Datasets, checkpoints, third-party repos, and experiment outputs
 data/
 pretrain/
+third_party/
 checkpoints/
 output/
 outputs/

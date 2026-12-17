@@ -12,6 +12,7 @@ additional parameters or compute at inference (see models/geolav_base.py).
 """
 import math
 import os
+import sys
 from typing import Optional, Tuple
 
 import torch
@@ -424,6 +425,10 @@ def _load_3d_teacher(teacher_3d: str, teacher_3d_path: str, pi3_feat_type: str) 
         return None, None
 
     if teacher_3d == 'pi3':
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        tp_pi3 = os.path.join(repo_root, "third_party", "Pi3")
+        if os.path.isdir(tp_pi3) and tp_pi3 not in sys.path:
+            sys.path.insert(0, tp_pi3)
         try:
             from pi3.models.pi3 import Pi3
         except ImportError as exc:
@@ -448,6 +453,10 @@ def _load_3d_teacher(teacher_3d: str, teacher_3d_path: str, pi3_feat_type: str) 
         return encoder_3d, dim_3d
 
     if teacher_3d == 'vggt':
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        tp_vggt = os.path.join(repo_root, "third_party", "vggt")
+        if os.path.isdir(tp_vggt) and tp_vggt not in sys.path:
+            sys.path.insert(0, tp_vggt)
         try:
             from vggt.models.vggt import VGGT
         except ImportError as exc:

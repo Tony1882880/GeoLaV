@@ -30,9 +30,10 @@ GeoLaV Stage II uses frozen **π³** (`Pi3`, default) or optionally **VGGT** as 
 
 ```bash
 git clone https://github.com/yyfz/Pi3.git third_party/Pi3
-pip install -e third_party/Pi3
-# Follow Pi3 instructions if cuRoPE2D compilation is needed on your platform
+pip install plyfile safetensors
 ```
+
+> GeoLaV automatically adds `third_party/Pi3` to `sys.path` when present. If you clone Pi3 elsewhere, add its root directory to `PYTHONPATH`.
 
 ### Option B: VGGT (Optional 3D Teacher for Ablations)
 

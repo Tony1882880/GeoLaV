@@ -1,8 +1,8 @@
-# Core deep learning & HuggingFace (transformers >= 4.56.0 required for DINOv3)
-transformers>=4.56.0
+# Core deep learning & HuggingFace (transformers 4.56+ required for DINOv3; <5.0 keeps PyTorch 2.4/2.5 compatibility)
+transformers>=4.56.0,<5.0.0
 timm>=1.0.7
 einops>=0.8.0
-huggingface_hub>=0.24.0
+huggingface_hub>=0.34.0,<1.0.0
 
 # Vision, segmentation & evaluation
 opencv-python>=4.9.0

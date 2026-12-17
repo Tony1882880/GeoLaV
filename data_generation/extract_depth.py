@@ -7,6 +7,7 @@ Extracts dense monocular depth maps (`.npy`) from single RGB images using a feed
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
 import cv2
@@ -47,6 +48,9 @@ def collect_image_paths(img_dir: str, refcoco_dir: str = None, selected_images_f
 
 @torch.no_grad()
 def run_pi3(image_paths, out_dir, model_path, device):
+    tp_pi3 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "third_party", "Pi3")
+    if os.path.isdir(tp_pi3) and tp_pi3 not in sys.path:
+        sys.path.insert(0, tp_pi3)
     from pi3.models.pi3 import Pi3
 
     model = Pi3.from_pretrained(model_path or "yyfz233/Pi3").to(device).eval()
@@ -74,6 +78,9 @@ def run_pi3(image_paths, out_dir, model_path, device):
 
 @torch.no_grad()
 def run_vggt(image_paths, out_dir, model_path, device):
+    tp_vggt = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "third_party", "vggt")
+    if os.path.isdir(tp_vggt) and tp_vggt not in sys.path:
+        sys.path.insert(0, tp_vggt)
     from vggt.models.vggt import VGGT
 
     model = VGGT.from_pretrained(model_path or "facebook/VGGT-1B").to(device).eval()
