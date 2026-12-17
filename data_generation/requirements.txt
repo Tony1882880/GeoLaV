@@ -1,0 +1,5 @@
+# Additional dependencies for Stage I novel-view synthesis (data_generation/)
+diffusers>=0.27.0
+accelerate>=0.28.0
+safetensors>=0.4.0
+# Note: pytorch3d is also required for RGB-D mesh rendering (see docs/INSTALL.md)

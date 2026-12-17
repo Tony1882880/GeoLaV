@@ -1,0 +1,39 @@
+# Python / Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Datasets, checkpoints, and experiment outputs
+data/
+pretrain/
+checkpoints/
+output/
+outputs/
+runs/
+demo_output/
+frames_*/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.zip
+*.tar.gz
+
+# Logs & misc
+wandb/
+*.log
+.DS_Store
+.idea/
+.vscode/
