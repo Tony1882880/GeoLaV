@@ -24,9 +24,9 @@ python -m spacy download en_core_web_sm
 
 ## 2. Install 3D Teacher Model (Stage II & Optional Stage I Depth Extraction)
 
-GeoLaV Stage II uses frozen **$\pi^3$** (`Pi3`, default) or optionally **VGGT** as the 3D-aware teacher. To respect upstream licensing, we do not vendor teacher source code in this repository; install them from their official repositories:
+GeoLaV Stage II uses frozen **π³** (`Pi3`, default) or optionally **VGGT** as the 3D-aware teacher. To respect upstream licensing, we do not vendor teacher source code in this repository; install them from their official repositories:
 
-### Option A: $\pi^3$ (Default 3D Teacher in Paper)
+### Option A: π³ (Default 3D Teacher in Paper)
 
 ```bash
 git clone https://github.com/yyfz/Pi3.git third_party/Pi3
@@ -57,7 +57,7 @@ pip install "git+https://github.com/facebookresearch/pytorch3d.git@stable"
 
 - **SAM2-Base+** (`sam2_hiera_base_plus.pt`) and **RoBERTa-base** (`roberta.base`) are downloaded automatically into `pretrain/` on first run.
 - **DINOv3-ViT-L** (`facebook/dinov3-vitl16-pretrain-lvd1689m`) is loaded via HuggingFace `transformers`. Note that Meta's DINOv3 weights on HuggingFace may require accepting the license and authenticating with `huggingface-cli login`.
-- **$\pi^3$** (`yyfz233/Pi3`) and **L2M-Inpainting** (`Liangyingping/L2M-Inpainting`) are downloaded automatically from HuggingFace Hub on first run.
+- **π³** (`yyfz233/Pi3`) and **L2M-Inpainting** (`Liangyingping/L2M-Inpainting`) are downloaded automatically from HuggingFace Hub on first run.
 
 ### Offline / Local Weight Usage
 

@@ -24,7 +24,7 @@ Beijing Institute of Technology, Beijing, China
 **GeoLaV** (*Geometry-enhanced Language-guided Video segmentation*) is a two-stage framework that injects 3D geometric priors into text-driven Referring Video Object Segmentation (RVOS) without adding any parameters or computational overhead at inference:
 
 1. **Stage I — Monocular Geometry Pretraining (MGP):** Synthesizes geometry-consistent multi-view pseudo-videos (5 novel views along continuous camera trajectories) from single-view images (COCO / RefCOCO/+/g) and aligns memory-attention features with a frozen visual foundation model (**DINOv3-ViT-L**) via cosine similarity supervision.
-2. **Stage II — Geometry-Aware Distillation (GAD):** Fine-tunes on real video benchmarks (**Ref-YouTube-VOS**, **MeViS**) while transferring 3D structural priors from a frozen 3D-aware teacher (**$\pi^3$**) alongside **DINOv3-ViT-L** through lightweight training-only projection heads.
+2. **Stage II — Geometry-Aware Distillation (GAD):** Fine-tunes on real video benchmarks (**Ref-YouTube-VOS**, **MeViS**) while transferring 3D structural priors from a frozen 3D-aware teacher (**π³**) alongside **DINOv3-ViT-L** through lightweight training-only projection heads.
 
 <p align="center">
   <img src="assets/framework.png" width="100%" alt="GeoLaV Framework Overview"/>
@@ -86,7 +86,7 @@ Trained solely on image segmentation data (**RefCOCO/+/g**) with Monocular Geome
 
 ### 1. Installation
 
-Please follow [docs/INSTALL.md](docs/INSTALL.md) to install PyTorch, core dependencies (`transformers>=4.56.0` for DINOv3), the frozen 3D teacher ($\pi^3$ / optional VGGT), and optional Stage I novel-view synthesis dependencies (`pytorch3d`, `diffusers`).
+Please follow [docs/INSTALL.md](docs/INSTALL.md) to install PyTorch, core dependencies (`transformers>=4.56.0` for DINOv3), the frozen 3D teacher (π³ / optional VGGT), and optional Stage I novel-view synthesis dependencies (`pytorch3d`, `diffusers`).
 
 ### 2. Data Preparation
 
@@ -102,20 +102,20 @@ Please follow [docs/DATA.md](docs/DATA.md) to prepare **COCO / RefCOCO/+/g**, **
    ```bash
    bash scripts/generate_stage1_data.sh
    ```
-2. **Run Stage I Pretraining** on RefCOCO/+/g (6 epochs, initial lr $1 \times 10^{-4}$ decayed to $2 \times 10^{-5}$, DINOv3-ViT-L teacher, 4× A100 GPUs):
+2. **Run Stage I Pretraining** on RefCOCO/+/g (6 epochs, initial lr `1e-4` decayed to `2e-5`, DINOv3-ViT-L teacher, 4× A100 GPUs):
    ```bash
    bash scripts/train_stage1.sh
    ```
 
 ### 4. Stage II: Geometry-Aware Distillation (GAD)
 
-Initialize from the Stage I pretrained checkpoint and fine-tune with dual frozen teachers ($\pi^3$ + DINOv3-ViT-L):
+Initialize from the Stage I pretrained checkpoint and fine-tune with dual frozen teachers (π³ + DINOv3-ViT-L):
 
-- **Ref-YouTube-VOS** (4 epochs, lr $2 \times 10^{-6}$; also used to evaluate Ref-DAVIS17):
+- **Ref-YouTube-VOS** (4 epochs, lr `2e-6`; also used to evaluate Ref-DAVIS17):
   ```bash
   bash scripts/train_stage2_ytvos.sh output/geolav_stage1_mgp/checkpoint.pth
   ```
-- **MeViS** (2 epochs, lr $2 \times 10^{-6}$):
+- **MeViS** (2 epochs, lr `2e-6`):
   ```bash
   bash scripts/train_stage2_mevis.sh output/geolav_stage1_mgp/checkpoint.pth
   ```
@@ -210,6 +210,6 @@ If you find GeoLaV useful for your research, please consider citing our paper:
 
 ## License & Acknowledgements
 
-The GeoLaV codebase is released under the [Apache License 2.0](LICENSE). External pretrained models and optional dependencies installed separately—including [SAM 2](https://github.com/facebookresearch/sam2), [DINOv3](https://github.com/facebookresearch/dinov3), [$\pi^3$](https://github.com/yyfz/Pi3), [VGGT](https://github.com/facebookresearch/vggt), and [L2M-Inpainting](https://huggingface.co/Liangyingping/L2M-Inpainting)—are governed by their respective licenses.
+The GeoLaV codebase is released under the [Apache License 2.0](LICENSE). External pretrained models and optional dependencies installed separately—including [SAM 2](https://github.com/facebookresearch/sam2), [DINOv3](https://github.com/facebookresearch/dinov3), [π³](https://github.com/yyfz/Pi3), [VGGT](https://github.com/facebookresearch/vggt), and [L2M-Inpainting](https://huggingface.co/Liangyingping/L2M-Inpainting)—are governed by their respective licenses.
 
-This work was supported by the National Natural Science Foundation of China (62331006, 625B2026) and the Fundamental Research Funds for the Central Universities. We thank the open-source community for foundational models and benchmarks including SAM 2, DINOv3, $\pi^3$, VGGT, L2M, DETR, ReferFormer, Ref-YouTube-VOS, Ref-DAVIS17, and MeViS.
+This work was supported by the National Natural Science Foundation of China (62331006, 625B2026) and the Fundamental Research Funds for the Central Universities. We thank the open-source community for foundational models and benchmarks including SAM 2, DINOv3, π³, VGGT, L2M, DETR, ReferFormer, Ref-YouTube-VOS, Ref-DAVIS17, and MeViS.
