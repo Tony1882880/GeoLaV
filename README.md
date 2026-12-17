@@ -75,10 +75,10 @@
 
 <div align="center">
 
-| Stage | Goal | Data | Frozen Teacher(s) | Objective | Schedule (4× A100) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Stage I (MGP)** | Monocular Geometry Pretraining | RefCOCO/+/g + **5** novel views/img | **DINOv3-ViT-L** | Segmentation (frame 0) + Cosine Alignment | 6 epochs, lr `1e-4` &rarr; `2e-5` |
-| **Stage II (GAD)** | 3D Geometry-Aware Distillation | Ref-YouTube-VOS / MeViS | **π³** + **DINOv3-ViT-L** | Segmentation + Dual Cosine Distillation | 4 / 2 epochs, lr `2e-6` |
+| Stage | Training Data | Frozen Teacher(s) | Objective | Schedule (4&times;&nbsp;A100) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Stage&nbsp;I (MGP)** | RefCOCO/+/g + 5 novel views/img | DINOv3&#8209;ViT&#8209;L | Frame&#8209;0 Seg + VFM Cosine | 6&nbsp;ep, lr `1e-4`&rarr;`2e-5` |
+| **Stage&nbsp;II (GAD)** | Ref&#8209;YouTube&#8209;VOS / MeViS | **&pi;&sup3;** + DINOv3&#8209;ViT&#8209;L | Video Seg + Dual Cosine | 4 / 2&nbsp;ep, lr `2e-6` |
 
 </div>
 
@@ -112,8 +112,8 @@
     <tr>
       <th rowspan="2" align="left">Method</th>
       <th rowspan="2" align="center">Params</th>
-      <th colspan="3" align="center">Ref-YouTube-VOS</th>
-      <th colspan="3" align="center">Ref-DAVIS17</th>
+      <th colspan="3" align="center">Ref&#8209;YouTube&#8209;VOS</th>
+      <th colspan="3" align="center">Ref&#8209;DAVIS17</th>
       <th colspan="3" align="center">MeViS</th>
     </tr>
     <tr>
@@ -127,7 +127,7 @@
       <td colspan="11" align="center"><em>Large VLM-based Methods (for reference)</em></td>
     </tr>
     <tr>
-      <td>VISA-13B</td><td align="center">13B</td>
+      <td>VISA&#8209;13B</td><td align="center">13B</td>
       <td align="center">63.0</td><td align="center">61.4</td><td align="center">64.7</td>
       <td align="center">67.0</td><td align="center">73.8</td><td align="center">70.4</td>
       <td align="center">44.5</td><td align="center">41.8</td><td align="center">47.1</td>
@@ -154,7 +154,7 @@
       <td align="center">&mdash;</td><td align="center">&mdash;</td><td align="center">&mdash;</td>
     </tr>
     <tr>
-      <td>DsHmp</td><td align="center">339M / 272M</td>
+      <td>DsHmp</td><td align="center">339M/272M</td>
       <td align="center">67.1</td><td align="center">65.0</td><td align="center">69.1</td>
       <td align="center">64.9</td><td align="center">61.7</td><td align="center">68.1</td>
       <td align="center">46.4</td><td align="center">43.0</td><td align="center">49.8</td>
@@ -184,7 +184,7 @@
       <td align="center">49.3</td><td align="center">44.7</td><td align="center"><strong>53.9</strong></td>
     </tr>
     <tr>
-      <td><strong>GeoLaV (Ours)</strong></td><td align="center"><strong>202M</strong></td>
+      <td><strong>GeoLaV&nbsp;(Ours)</strong></td><td align="center"><strong>202M</strong></td>
       <td align="center"><strong>70.5</strong></td><td align="center"><strong>69.1</strong></td><td align="center"><strong>71.8</strong></td>
       <td align="center"><strong>72.5</strong></td><td align="center"><strong>69.9</strong></td><td align="center"><strong>75.2</strong></td>
       <td align="center"><strong>50.0</strong></td><td align="center"><strong>47.4</strong></td><td align="center"><u>52.9</u></td>
@@ -227,17 +227,17 @@
       <td align="center">26.5</td><td align="center">24.6</td><td align="center">28.4</td>
     </tr>
     <tr>
-      <td>LAVT</td><td align="center">Video (Img-Only)</td>
+      <td>LAVT</td><td align="center">Video&nbsp;(Img&#8209;Only)</td>
       <td align="center">28.6</td><td align="center">28.9</td><td align="center">28.4</td>
       <td align="center">21.8</td><td align="center">22.2</td><td align="center">21.6</td>
     </tr>
     <tr>
-      <td>SAMWISE</td><td align="center">Video (Img-Only)</td>
+      <td>SAMWISE</td><td align="center">Video&nbsp;(Img&#8209;Only)</td>
       <td align="center">31.9</td><td align="center">31.2</td><td align="center">32.6</td>
       <td align="center">26.4</td><td align="center">24.6</td><td align="center">28.1</td>
     </tr>
     <tr>
-      <td><strong>GeoLaV (Stage I only)</strong></td><td align="center"><strong>Video (Img-Only)</strong></td>
+      <td><strong>GeoLaV&nbsp;(Stage&nbsp;I)</strong></td><td align="center"><strong>Video&nbsp;(Img&#8209;Only)</strong></td>
       <td align="center"><strong>47.0</strong></td><td align="center"><strong>46.9</strong></td><td align="center"><strong>47.2</strong></td>
       <td align="center"><strong>31.6</strong></td><td align="center"><strong>29.6</strong></td><td align="center"><strong>33.6</strong></td>
     </tr>
@@ -302,48 +302,49 @@
 
 ## 📦 Model Zoo
 
-<div align="center">
-
 <table>
   <thead>
     <tr>
-      <th align="left">Checkpoint</th>
-      <th align="center">Training Protocol</th>
-      <th align="center">Ref-YouTube-VOS</th>
-      <th align="center">Ref-DAVIS17</th>
+      <th rowspan="2" align="left">Model</th>
+      <th rowspan="2" align="left">Training</th>
+      <th colspan="3" align="center">J&amp;F (%)</th>
+      <th rowspan="2" align="center">Weights</th>
+    </tr>
+    <tr>
+      <th align="center">Ref&#8209;YouTube&#8209;VOS</th>
+      <th align="center">Ref&#8209;DAVIS17</th>
       <th align="center">MeViS</th>
-      <th align="center">Download</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>GeoLaV-Stage1</code></td>
-      <td align="center">MGP (RefCOCO/+/g)</td>
-      <td align="center">47.0 <sub>(zero-shot)</sub></td>
+      <td><strong>GeoLaV&#8209;Stage1</strong></td>
+      <td>Stage&nbsp;I &middot; RefCOCO/+/g</td>
+      <td align="center">47.0<sup>&dagger;</sup></td>
       <td align="center">&mdash;</td>
-      <td align="center">31.6 <sub>(zero-shot)</sub></td>
-      <td align="center"><img src="https://img.shields.io/badge/Weights-Coming%20Soon-lightgrey?style=flat-square" alt="Coming Soon"></td>
+      <td align="center">31.6<sup>&dagger;</sup></td>
+      <td align="center"><em>Coming&nbsp;soon</em></td>
     </tr>
     <tr>
-      <td><code>GeoLaV-RefYTVOS</code></td>
-      <td align="center">MGP + GAD (Ref-YouTube-VOS)</td>
+      <td><strong>GeoLaV&#8209;RefYTVOS</strong></td>
+      <td>Stage&nbsp;II &middot; Ref&#8209;YouTube&#8209;VOS</td>
       <td align="center"><strong>70.5</strong></td>
       <td align="center"><strong>72.5</strong></td>
       <td align="center">&mdash;</td>
-      <td align="center"><img src="https://img.shields.io/badge/Weights-Coming%20Soon-lightgrey?style=flat-square" alt="Coming Soon"></td>
+      <td align="center"><em>Coming&nbsp;soon</em></td>
     </tr>
     <tr>
-      <td><code>GeoLaV-MeViS</code></td>
-      <td align="center">MGP + GAD (MeViS)</td>
+      <td><strong>GeoLaV&#8209;MeViS</strong></td>
+      <td>Stage&nbsp;II &middot; MeViS</td>
       <td align="center">&mdash;</td>
       <td align="center">&mdash;</td>
       <td align="center"><strong>50.0</strong></td>
-      <td align="center"><img src="https://img.shields.io/badge/Weights-Coming%20Soon-lightgrey?style=flat-square" alt="Coming Soon"></td>
+      <td align="center"><em>Coming&nbsp;soon</em></td>
     </tr>
   </tbody>
 </table>
 
-</div>
+<sub><sup>&dagger;</sup> Zero-shot evaluation trained solely on single-image datasets (no video data). All checkpoints share the same <strong>202M</strong> inference architecture.</sub>
 
 ---
 
