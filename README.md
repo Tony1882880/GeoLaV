@@ -323,7 +323,7 @@
       <td align="center">47.0<sup>&dagger;</sup></td>
       <td align="center">&mdash;</td>
       <td align="center">31.6<sup>&dagger;</sup></td>
-      <td align="center"><em>Coming&nbsp;soon</em></td>
+      <td align="center"><img src="https://img.shields.io/badge/HF%20Hub-Soon-ff9d00?style=flat-square&logo=huggingface&logoColor=white" alt="HF Hub Soon"></td>
     </tr>
     <tr>
       <td><strong>GeoLaV&#8209;RefYTVOS</strong></td>
@@ -331,7 +331,7 @@
       <td align="center"><strong>70.5</strong></td>
       <td align="center"><strong>72.5</strong></td>
       <td align="center">&mdash;</td>
-      <td align="center"><em>Coming&nbsp;soon</em></td>
+      <td align="center"><img src="https://img.shields.io/badge/HF%20Hub-Soon-ff9d00?style=flat-square&logo=huggingface&logoColor=white" alt="HF Hub Soon"></td>
     </tr>
     <tr>
       <td><strong>GeoLaV&#8209;MeViS</strong></td>
@@ -339,7 +339,7 @@
       <td align="center">&mdash;</td>
       <td align="center">&mdash;</td>
       <td align="center"><strong>50.0</strong></td>
-      <td align="center"><em>Coming&nbsp;soon</em></td>
+      <td align="center"><img src="https://img.shields.io/badge/HF%20Hub-Soon-ff9d00?style=flat-square&logo=huggingface&logoColor=white" alt="HF Hub Soon"></td>
     </tr>
   </tbody>
 </table>
