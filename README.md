@@ -1,7 +1,6 @@
 <div align="center">
 
-<h1>GeoLaV</h1>
-<h3>Boosting Text-Driven Video Segmentation via Geometry-Aware Distillation</h3>
+<h1>Boosting Text-Driven Video Segmentation via Geometry-Aware Distillation</h1>
 
 <p>
   <a href="https://github.com/Tony1882880"><strong>Tianyu Zhu</strong></a><sup>*</sup> &nbsp;&middot;&nbsp;
